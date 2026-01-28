@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CHAI-NET Tea Garden AI</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial;
+      background: #f6f7fb;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      height: 60px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 25px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .search {
+      width: 400px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      outline: none;
+    }
+
+    /* LAYOUT */
+    .layout {
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background: white;
+      min-height: calc(100vh - 60px);
+      border-right: 1px solid #e5e7eb;
+      padding: 20px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #16a34a;
+      margin-bottom: 20px;
+    }
+
+    .sidebar button {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 6px 0;
+      border: none;
+      background: transparent;
+      color: #374151;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    .sidebar button:hover {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .active {
+      background: #dcfce7 !important;
+      color: #166534 !important;
+      font-weight: bold;
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 25px;
+      width: 100%;
+    }
+
+    /* CARDS */
+    .cards {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .stat {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      min-width: 200px;
+      box-shadow: 0 2px 5px #0000000d;
+    }
+
+    .stat h3 {
+      margin: 0;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .stat h1 {
+      margin: 5px 0 0;
+      font-size: 28px;
+    }
+
+    /* PANEL */
+    .panel {
+      margin-top: 25px;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 2px 5px #0000000d;
+    }
+
+    /* IMAGE */
+    .preview {
+      max-width: 300px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+    }
+
+    /* AI CHAT */
+    #aiResponse {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      min-height: 60px;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      outline: none;
+    }
+
+    button.askbtn {
+      margin-top: 10px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #16a34a;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button.askbtn:hover {
+      background: #15803d;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <input class="search" placeholder="Search gardens, tasks, or reports...">
+  <div>👤 Garden Manager</div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">🍃 CHAI-NET</div>
+
+    <button class="active" onclick="showPage('dashboard')">📊 Dashboard</button>
+    <button onclick="showPage('climate')">🌦️ Climate & Soil Data</button>
+    <button onclick="showPage('scan')">📷 Photo Scan</button>
+    <button onclick="showPage('reports')">📄 Reports</button>
+    <button onclick="showPage('assistant')">🤖 AI Advice</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="page">
+      <h1>Tea Garden Management Dashboard</h1>
+      <p>Welcome back! Here's your tea garden overview for today.</p>
+
+      <div class="cards">
+        <div class="stat"><h3>Total Gardens</h3><h1>120</h1></div>
+        <div class="stat"><h3>Active Workers</h3><h1>450</h1></div>
+        <div class="stat"><h3>Revenue</h3><h1>₹1.5 Cr</h1></div>
+        <div class="stat"><h3>Tea Harvested</h3><h1>5,000 kg</h1></div>
+      </div>
+
+      <div class="panel">
+        <h3>AI Summary</h3>
+        <p>🟢 Garden health is good</p>
+        <p>🟡 Pest risk in Section B</p>
+        <p>✅ Recommendation: Preventive spray</p>
+      </div>
+    </div>
+
+    <!-- CLIMATE -->
+    <div id="climate" class="page" style="display:none">
+      <h1>Climate & Soil Data</h1>
+      <div class="panel">
+        <p>🌡️ Temperature: 29°C</p>
+        <p>💧 Soil Moisture: 32%</p>
+        <p>💦 Humidity: 78%</p>
+      </div>
+    </div>
+
+    <!-- PHOTO SCAN -->
+    <div id="scan" class="page" style="display:none">
+      <h1>Photo Scan</h1>
+      <div class="panel">
+        <input type="file" onchange="scanLeaf(event)">
+        <br><br>
+        <img id="preview" class="preview">
+        <p id="scanResult"></p>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div id="reports" class="page" style="display:none">
+      <h1>Reports</h1>
+      <div class="panel">
+        <p>📄 Monthly Production Report</p>
+        <p>📄 Revenue Report</p>
+        <p>📄 Worker Performance Report</p>
+      </div>
+    </div>
+
+    <!-- AI ADVICE -->
+    <div id="assistant" class="page" style="display:none">
+      <h1>🤖 AI Advice</h1>
+      <div class="panel">
+        <textarea id="userQuery" rows="3" placeholder="Ask about garden, soil, pests, market..."></textarea>
+        <button class="askbtn" onclick="askAI()">Ask AI</button>
+        <div id="aiResponse"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function showPage(page) {
+    document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+    document.getElementById(page).style.display = "block";
+
+    document.querySelectorAll(".sidebar button").forEach(b => b.classList.remove("active"));
+    event.target.classList.add("active");
+  }
+
+  function scanLeaf(e) {
+    const img = document.getElementById("preview");
+    img.src = URL.createObjectURL(e.target.files[0]);
+    document.getElementById("scanResult").innerText = "✅ Leaf looks healthy. Grade: A";
+  }
+
+  function askAI() {
+    const q = document.getElementById("userQuery").value.toLowerCase();
+    let ans = "🤖 Please ask about soil, pests, or harvest.";
+
+    if (q.includes("pest")) ans = "🟡 Pest risk detected. Spray recommended.";
+    if (q.includes("soil")) ans = "💧 Soil moisture is moderate. No irrigation needed today.";
+    if (q.includes("harvest")) ans = "🍃 Today is a good day for plucking tender leaves.";
+
+    document.getElementById("aiResponse").innerText = ans;
+  }
+</script>
+
+</body>
+</html>
